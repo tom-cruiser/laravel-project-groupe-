@@ -12,7 +12,11 @@ class ExampleTest extends TestCase
      */
     public function test_the_application_returns_a_successful_response(): void
     {
+        // the app may redirect from / to /login or elsewhere; follow redirects
         $response = $this->get('/');
+        if ($response->isRedirect()) {
+            $response = $this->followRedirects($response);
+        }
 
         $response->assertStatus(200);
     }

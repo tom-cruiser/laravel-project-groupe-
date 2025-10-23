@@ -68,6 +68,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/polices', PoliceController::class);
         Route::get('/profiles', [ProfileController::class, 'index'])->name('profile.index');
         Route::get('/wallets', [WalletController::class, 'index'])->name('wallet.index');
+    Route::post('/wallets/topup', [WalletController::class, 'topUp'])->name('wallet.topup');
+    Route::post('/wallets/pay', [WalletController::class, 'pay'])->name('wallet.pay');
         Route::get('/sinistres', [SinistreController::class, 'index'])->name('sinistre.index');
     });
 
@@ -121,6 +123,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 // Routes API
 Route::prefix('api')->middleware('auth:sanctum')->group(function () {
     // Vos routes API ici
+    Route::get('/wallet/balance', [\App\Http\Controllers\Client\WalletController::class, 'balance'])->name('api.wallet.balance');
 });
 
 // Gestion des erreurs 404
